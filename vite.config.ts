@@ -9,14 +9,12 @@ export default defineConfig({
       '/api': {
         target: 'https://localhost:7218',
         changeOrigin: true,
-        secure: false,
       },
       // Burayı '/hubs/printer' yerine '/hubs' olarak genişletelim
       '/hubs': { 
         target: 'https://localhost:7218',
         ws: true, // WebSocket desteği
         changeOrigin: true,
-        secure: false,
       }
     }
   }

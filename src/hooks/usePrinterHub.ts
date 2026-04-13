@@ -2,15 +2,15 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import * as signalR from '@microsoft/signalr';
 import type { PrinterUpdate } from '../types/printer';
 
-const HUB_URL = import.meta.env.VITE_HUB_URL || 'http://localhost:5218/hubs/printer';
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5218/api/printers';
+const HUB_URL = import.meta.env.VITE_HUB_URL || 'https://localhost:7218/hubs/printer';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://localhost:7218/api/printers';
 
 export function usePrinterHub() {
   const [printers, setPrinters] = useState<PrinterUpdate[]>([]);
-  const [_connection, setConnection] = useState<signalR.HubConnection | null>(null);
+  const [connection, setConnection] = useState<signalR.HubConnection | null>(null);
   const [status, setStatus] = useState<'Connected' | 'Disconnected' | 'Reconnecting' | 'Failed'>('Disconnected');
   const isStarted = useRef(false);
- 
+
   const loadInitial = useCallback(async () => {
     try {
       const response = await fetch(API_BASE);
