@@ -2,11 +2,8 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import * as signalR from '@microsoft/signalr';
 import type { PrinterUpdate } from '../types/printer';
 
-// KRİTİK DEĞİŞİKLİK: 
-// Tam URL (https://localhost...) yerine sadece path (yol) kullanıyoruz.
-// Vite Proxy bu istekleri yakalayıp backend'e yönlendirecek.
-const HUB_URL = '/hubs/printer'; 
-const API_BASE = '/api/printers';
+const HUB_URL = import.meta.env.VITE_HUB_URL || 'http://localhost:5218/hubs/printer';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5218/api/printers';
 
 export function usePrinterHub() {
   const [printers, setPrinters] = useState<PrinterUpdate[]>([]);
