@@ -7,7 +7,6 @@ const API_BASE = import.meta.env.VITE_API_URL || 'https://localhost:7218/api/pri
 
 export function usePrinterHub() {
   const [printers, setPrinters] = useState<PrinterUpdate[]>([]);
-  const [connection, setConnection] = useState<signalR.HubConnection | null>(null);
   const [status, setStatus] = useState<'Connected' | 'Disconnected' | 'Reconnecting' | 'Failed'>('Disconnected');
   const isStarted = useRef(false);
 
@@ -32,7 +31,6 @@ export function usePrinterHub() {
       .configureLogging(signalR.LogLevel.Information)
       .build();
  
-    setConnection(newConnection);
  
     newConnection.on('ReceivePrinterUpdates', (data: PrinterUpdate[]) => {
       setPrinters(data);
